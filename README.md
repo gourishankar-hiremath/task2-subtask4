@@ -1,7 +1,6 @@
 # Community Asset and Youth Mapping Prototype
 
 A frontend prototype for setting a simulated centre, viewing a radius and exploring simulated community resources.
-
 ## Features
 - Centre marker and adjustable 8–10 km radius.
 - Simulated resources across configurable resource types.
