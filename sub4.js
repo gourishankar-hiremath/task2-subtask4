@@ -1,5 +1,4 @@
 script.js
-
 // COMMUNITY ASSET AND YOUTH MAPPING
 // Resource Map Markers and Filters
 
