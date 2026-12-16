@@ -10,7 +10,6 @@ A frontend prototype for setting a simulated centre, viewing a radius and explor
 - Add Resource form with required-field and coordinate validation.
 - Offline schematic map fallback when the Leaflet map library is unavailable.
 - Responsive resource cards and map controls.
-
 ## Run locally
 1. Keep `index.html`, `style.css`, and `script.js` in the same folder.
 2. Open `index.html` with VS Code Live Server, or open it in a browser.
