@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Community Asset and Youth Mapping prototype">
+
+  <title>Community Mapping | Resource Management</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  >
+</head>
+
+<body>
+<main class="app">
+
+  <header class="page-header">
+    <p class="eyebrow">Community Asset and Youth Mapping</p>
+    <h1>Centre Setup & Resource Mapping</h1>
+    <p class="intro">
+      Manage simulated community centres and resources using an interactive map.
+    </p>
+  </header>
+
+  <div class="notice">
+    <strong>Prototype notice:</strong>
+    All centres, resources and contact details are simulated.
+    They are not verified real-world organisations or services.
+  </div>
+
+  <!-- CENTRE SETTINGS -->
+  <section class="workspace">
+
+    <section class="panel">
+      <h2>Centre Settings</h2>
+
+      <form id="centreForm" novalidate>
+
+        <div class="field">
+          <label for="lat">Latitude</label>
+          <input id="lat" type="number" step="any" required>
+        </div>
+
+        <div class="field">
+          <label for="lng">Longitude</label>
+          <input id="lng" type="number" step="any" required>
+        </div>
+
+        <div class="field">
+          <div class="radius-heading">
+            <label for="radius">Radius</label>
+            <output id="radiusValue">9 km</output>
+          </div>
+
+          <input
+            id="radius"
+            type="range"
+            min="8"
+            max="10"
+            step="0.5"
+            value="9"
+          >
+
+          <div class="range-labels">
+            <span>8 km</span>
+            <span>10 km</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="button primary" type="submit">
+            Apply Centre
+          </button>
+
+          <button class="button secondary" id="resetButton" type="button">
+            Reset
+          </button>
+        </div>
+
+      </form>
+
+      <p id="message" class="message" role="status"></p>
+
+      <p class="help-text">
+        Click the map or drag the centre marker to change the sample centre.
+      </p>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+
+      <h2 class="map-title">Community Resource Map</h2>
+
+      <div class="map-toolbar" aria-label="Map resource filters">
+        <div class="field filter-field">
+          <label for="mapTypeFilter">Filter resources by type</label>
+          <select id="mapTypeFilter">
+            <option value="all">All resource types</option>
+          </select>
+        </div>
+        <button class="button secondary" id="clearMapFilter" type="button">Clear filter</button>
+        <span id="visibleResourceCount" class="visible-count" aria-live="polite">8 of 8 resources shown</span>
+      </div>
+
+      <div class="map-legend" id="mapLegend">
+        <span><i class="legend-dot centre-dot"></i> Sample centre</span>
+        <span><i class="legend-dot resource-dot"></i> Resource</span>
+      </div>
+
+      <div id="map" class="map" role="region" aria-label="Map showing the sample centre, radius and community resources"></div>
+      <div id="mapFallback" class="map-fallback" hidden></div>
+
+      <p id="mapNote" class="map-note" aria-live="polite">
+        Select a resource marker to view details. Use the filter to show one resource type.
+      </p>
+
+    </section>
+
+  </section>
+
+  <!-- RESOURCE MANAGEMENT -->
+  <section class="resource-section">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Community Assets</p>
+        <h2>Resource Management</h2>
+        <p class="intro">
+          Add and manage simulated community resources.
+        </p>
+      </div>
+
+      <span class="resource-count" id="resourceCount">
+        0 Resources
+      </span>
+    </div>
+
+    <!-- ADD RESOURCE FORM -->
+    <div class="resource-form-card">
+
+      <h3>Add New Resource</h3>
+
+      <form id="resourceForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="resourceName">Resource Name *</label>
+            <input
+              id="resourceName"
+              type="text"
+              placeholder="Example: Sample Learning Centre"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="resourceType">Resource Type *</label>
+            <select id="resourceType" required>
+              <option value="">Select Resource Type</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="resourceArea">Address / Area *</label>
+            <input
+              id="resourceArea"
+              type="text"
+              placeholder="Enter sample area"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="contactName">Contact Person *</label>
+            <input
+              id="contactName"
+              type="text"
+              placeholder="Sample Contact"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="resourcePhone">Phone Number *</label>
+            <input
+              id="resourcePhone"
+              type="tel"
+              placeholder="0000000000"
+              pattern="[0-9]{10}"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="resourceEmail">Email *</label>
+            <input
+              id="resourceEmail"
+              type="email"
+              placeholder="sample@example.com"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="resourceLat">Latitude *</label>
+            <input
+              id="resourceLat"
+              type="number"
+              step="any"
+              placeholder="12.9716"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="resourceLng">Longitude *</label>
+            <input
+              id="resourceLng"
+              type="number"
+              step="any"
+              placeholder="77.5946"
+              required
+            >
+          </div>
+
+          <div class="field full-width">
+            <label for="resourceDescription">Description *</label>
+            <textarea
+              id="resourceDescription"
+              rows="3"
+              placeholder="Describe this simulated resource"
+              required
+            ></textarea>
+          </div>
+
+        </div>
+
+        <button class="button primary" type="submit">
+          + Add Resource
+        </button>
+
+        <p id="resourceMessage" class="message" role="status"></p>
+
+      </form>
+
+    </div>
+
+    <!-- RESOURCE DETAILS -->
+    <div class="resource-list-section">
+
+      <h3>Available Resources</h3>
+
+      <div id="resourceList" class="resource-grid"></div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    Community Asset and Youth Mapping Prototype |
+    Simulated Data Only
+  </footer>
+
+</main>
+
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  crossorigin=""
+></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
