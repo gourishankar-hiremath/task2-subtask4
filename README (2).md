@@ -25,3 +25,4 @@ All sample records, locations, and contact details are fictional placeholders. D
 
 ## Data storage limitation
 New resources are held in browser memory for this prototype and reset when the page is refreshed. A backend/database is required for permanent shared storage.
+
